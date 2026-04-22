@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Update Savings - Zircon Ledger</title>
+    <title>Update Savings - Vantage</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -83,7 +83,25 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         <button class="btn-modal btn-withdraw" onclick="openModal('SAVINGS_WITHDRAWAL')">- Withdraw</button>
                     </div>
                 <?php else: ?>
-                    <p style="color: var(--text-grey);">Please select a customer from the <a href="savings_view.php" style="color: var(--primary-orange); font-weight: 600;">View All</a> page to update savings.</p>
+                    <div class="page-header-card" style="margin-bottom: 0;">
+                        <h1 style="margin-top: 0;">Select a Savings Account</h1>
+                        <p>Search for a customer to update their savings</p>
+                        <form action="" method="GET" class="search-controls">
+                            <div class="search-box">
+                                <div class="search-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="11" cy="11" r="7" stroke="var(--primary-blue)" stroke-width="2"/>
+                                        <path d="M20 20L16 16" stroke="var(--primary-blue)" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <input type="text" name="search" placeholder="Search by customer name or account number..." autocomplete="off" class="search-input" data-type="savings">
+                                <div class="search-suggestions"></div>
+                            </div>
+                            <a href="savings_view.php" class="btn-create-header" style="position: static; margin-left: auto;">
+                                View All
+                            </a>
+                        </form>
+                    </div>
                 <?php endif; ?>
             </div>
         </div>
@@ -101,7 +119,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 </div>
                 <div style="display: flex; gap: 1rem; margin-top: 2rem;">
                     <button type="button" class="btn-modal" style="background: #eee; color: #333;" onclick="closeModal()">Cancel</button>
-                    <button type="submit" class="btn-modal" style="background: var(--primary-orange); color: white;">Update</button>
+                    <button type="submit" class="btn-modal" style="background: var(--primary-gradient); color: white;">Update</button>
                 </div>
             </form>
         </div>

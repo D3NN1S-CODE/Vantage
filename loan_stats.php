@@ -13,13 +13,14 @@ if (!isset($_SESSION['admin_id'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loan Statistics - Zircon Ledger</title>
+    <title>Loan Statistics - Vantage</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         .stats-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; }
-        .btn-create { background: var(--primary-orange); color: white; padding: 0.8rem 1.5rem; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; box-shadow: 0 4px 15px rgba(255, 102, 0, 0.2); transition: 0.3s; }
+        .btn-create { background: var(--primary-gradient); color: white; padding: 0.8rem 1.5rem; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; box-shadow: 0 10px 30px rgba(29, 78, 216, 0.18); transition: 0.3s; }
+        .btn-create:hover { background: var(--primary-gradient-hover); transform: translateY(-2px); box-shadow: 0 14px 40px rgba(29, 78, 216, 0.22); }
         .chart-card { background: white; padding: 2.5rem; border-radius: 20px; box-shadow: var(--card-shadow); }
         .chart-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; }
         .chart-subtitle { color: var(--text-grey); font-size: 0.85rem; margin-bottom: 2.5rem; }
@@ -85,13 +86,13 @@ if (!isset($_SESSION['admin_id'])) {
                 datasets: [{
                     label: 'Loans Disbursed',
                     data: [45, 52, 60, 75, 85, 95],
-                    backgroundColor: '#FF6600',
+                    backgroundColor: '#1D4ED8',
                     borderRadius: 8,
                     barThickness: 25
                 }, {
                     label: 'Loans Fully Repaid',
                     data: [38, 45, 50, 65, 75, 82],
-                    backgroundColor: '#FFB380',
+                    backgroundColor: '#93C5FD',
                     borderRadius: 8,
                     barThickness: 25
                 }]

@@ -11,7 +11,7 @@ require_once 'config/db.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to Zircon Ledger</title>
+    <title>Welcome to Vantage</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -29,9 +29,14 @@ require_once 'config/db.php';
             padding: 2rem 5rem;
         }
 
-        .landing-logo {
-            height: 60px;
-            width: auto;
+        .landing-brand {
+            font-weight: 900;
+            font-size: 1.75rem;
+            letter-spacing: -0.5px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
 
         .landing-content {
@@ -64,7 +69,7 @@ require_once 'config/db.php';
         }
 
         .btn-go-dashboard {
-            background-color: #FF6600;
+            background: var(--primary-gradient);
             color: #FFFFFF;
             padding: 1.25rem 4rem;
             border-radius: 25px;
@@ -73,13 +78,13 @@ require_once 'config/db.php';
             font-weight: 700;
             text-transform: uppercase;
             transition: all 0.3s ease;
-            box-shadow: 0 10px 30px rgba(255, 102, 0, 0.3);
+            box-shadow: 0 10px 30px rgba(29, 78, 216, 0.25);
         }
 
         .btn-go-dashboard:hover {
             transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(255, 102, 0, 0.4);
-            background-color: #e55c00;
+            box-shadow: 0 15px 40px rgba(29, 78, 216, 0.35);
+            background: var(--primary-gradient-hover);
         }
 
         @media (max-width: 768px) {
@@ -90,11 +95,11 @@ require_once 'config/db.php';
 </head>
 <body class="landing-page">
     <header class="landing-header">
-        <img src="assets/images/logo.svg" alt="Zircon Finance Limited" class="landing-logo">
+        <div class="landing-brand">Vantage</div>
     </header>
 
     <main class="landing-content">
-        <h1 class="landing-title">WELCOME TO<br>ZIRCON LEDGER</h1>
+        <h1 class="landing-title">WELCOME TO<br>VANTAGE</h1>
         <p class="landing-subtitle">
             Allowing efficiency in logging of<br>
             customer, loans, and savings information

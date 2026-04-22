@@ -42,15 +42,15 @@ $savings = $stmt->fetchAll();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All Savings Accounts - Zircon Ledger</title>
+    <title>All Savings Accounts - Vantage</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         .page-header { margin-bottom: 2.5rem; }
         .page-title { font-weight: 700; font-size: 1.75rem; margin-bottom: 0.5rem; }
         .page-subtitle { color: var(--text-grey); font-size: 0.9rem; }
-        .btn-update-small { background: var(--primary-orange); color: white; padding: 0.5rem 1rem; border-radius: 8px; text-decoration: none; font-size: 0.75rem; font-weight: 700; transition: 0.3s; }
-        .btn-update-small:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(255, 102, 0, 0.2); }
+        .btn-update-small { background: var(--primary-gradient); color: white; padding: 0.5rem 1rem; border-radius: 8px; text-decoration: none; font-size: 0.75rem; font-weight: 700; transition: 0.3s; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+        .btn-update-small:hover { transform: translateY(-1px); background: var(--primary-gradient-hover); box-shadow: 0 4px 10px rgba(29, 78, 216, 0.22); }
     </style>
 </head>
 <body class="app-container">
@@ -66,8 +66,8 @@ $savings = $stmt->fetchAll();
                     <div class="search-box">
                         <div class="search-icon">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="11" cy="11" r="7" stroke="#FF6600" stroke-width="2"/>
-                                <path d="M20 20L16 16" stroke="#FF6600" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="11" cy="11" r="7" stroke="var(--primary-blue)" stroke-width="2"/>
+                                <path d="M20 20L16 16" stroke="var(--primary-blue)" stroke-width="2" stroke-linecap="round"/>
                             </svg>
                         </div>
                         <input type="text" name="search" placeholder="Search by customer name, account number, or ID..." value="<?php echo htmlspecialchars($search); ?>" autocomplete="off" class="search-input" data-type="savings">
@@ -75,7 +75,7 @@ $savings = $stmt->fetchAll();
                     </div>
                     <div class="filter-box">
                         <div class="filter-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF6600" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
                         </div>
                         <select name="filter" class="filter-select" onchange="this.form.submit()">
                             <option value="All Savings" <?php echo $filter == 'All Savings' ? 'selected' : ''; ?>>All Savings</option>

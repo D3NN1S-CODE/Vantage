@@ -37,15 +37,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign In - Zircon Ledger</title>
+    <title>Sign In - Vantage</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css"></script>
 </head>
 <body class="auth-container">
-    <div class="animate__animated animate__fadeInDown">
-        <img src="assets/images/logo.svg" alt="Zircon Finance Limited" class="auth-logo">
-        <h2 class="auth-title">Let’s Sign you in</h2>
+    <div class="auth-card animate__animated animate__fadeInDown">
+        <div class="brand-mark">Vantage</div>
+        <h2 class="auth-title">Let’s sign you in</h2>
+        <div style="background: rgba(29, 78, 216, 0.08); border: 1px solid rgba(29, 78, 216, 0.18); padding: 0.9rem 1rem; border-radius: 12px; margin: 1rem 0 1.5rem; color: var(--primary-black); font-weight: 600; font-size: 0.9rem;">
+            Demo login: <span style="font-weight: 800;">random@gmail.com</span> / <span style="font-weight: 800;">123456789</span>
+        </div>
 
         <?php if ($error): ?>
             <p style="color: red;"><?php echo $error; ?></p>
@@ -54,11 +57,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <form method="POST" class="auth-form">
             <div class="form-group">
                 <label class="form-label">Email</label>
-                <input type="email" name="email" class="form-control" placeholder="Please enter your email" required>
+                <input type="email" name="email" class="form-control" placeholder="random@gmail.com" required>
             </div>
             <div class="form-group">
                 <label class="form-label">Password</label>
-                <input type="password" name="password" class="form-control" placeholder="Please enter your password" required>
+                <input type="password" name="password" class="form-control" placeholder="123456789" required>
             </div>
             <button type="submit" class="btn-primary">Sign In</button>
         </form>

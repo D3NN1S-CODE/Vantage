@@ -11,7 +11,7 @@ if (!isset($_SESSION['admin_id'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loading - Zircon Ledger</title>
+    <title>Loading - Vantage</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <style>
         .loader-container {

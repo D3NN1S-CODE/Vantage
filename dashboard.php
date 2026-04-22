@@ -13,7 +13,7 @@ if (!isset($_SESSION['admin_id'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Zircon Ledger</title>
+    <title>Dashboard - Vantage</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -26,8 +26,11 @@ if (!isset($_SESSION['admin_id'])) {
         .kpi-subtext { display: inline-block; padding: 0.4rem 1rem; background: var(--primary-grey); border-radius: 20px; font-size: 0.85rem; color: var(--text-grey); }
         
         .chart-section { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
-        .chart-container { background: white; padding: 2rem; border-radius: 16px; box-shadow: var(--card-shadow); }
+        .chart-container { background: white; padding: 2rem; border-radius: 16px; box-shadow: var(--card-shadow); overflow: hidden; }
         .section-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; }
+        .chart-canvas-wrap { position: relative; width: 100%; height: 320px; min-height: 320px; max-height: 320px; }
+        .chart-canvas-wrap.small { height: 240px; min-height: 240px; max-height: 240px; }
+        .chart-canvas-wrap canvas { width: 100% !important; height: 100% !important; display: block; }
         
         .risk-legend { margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-grey); text-align: left; }
         .risk-item { margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
@@ -66,13 +69,17 @@ if (!isset($_SESSION['admin_id'])) {
                 <div class="chart-container">
                     <div class="section-title">Check Your Statistics</div>
                     <p style="font-size: 0.9rem; color: var(--text-grey); margin-top: -1rem; margin-bottom: 2rem;">Monthly Customer, Loan & Savings Trend</p>
-                    <canvas id="trendChart" height="250"></canvas>
+                    <div class="chart-canvas-wrap">
+                        <canvas id="trendChart"></canvas>
+                    </div>
                 </div>
 
                 <div class="chart-container">
                     <div class="section-title">Active Loan Risk Distribution</div>
                     <p style="font-size: 0.85rem; color: var(--text-grey); margin-top: -1rem; margin-bottom: 1.5rem;">Breakdown of active loans by risk category</p>
-                    <canvas id="riskChart"></canvas>
+                    <div class="chart-canvas-wrap small">
+                        <canvas id="riskChart"></canvas>
+                    </div>
                     <div class="risk-legend">
                         <div class="risk-item"><span class="dot" style="background: #4CAF50;"></span> Low Risk (60%) - Good credit history, stable income</div>
                         <div class="risk-item"><span class="dot" style="background: #FFC107;"></span> Medium Risk (25%) - Fair credit, requires monitoring</div>
@@ -94,12 +101,7 @@ if (!isset($_SESSION['admin_id'])) {
         Chart.defaults.plugins.tooltip.bodyFont = { size: 13 };
         Chart.defaults.plugins.tooltip.cornerRadius = 8;
         Chart.defaults.plugins.tooltip.displayColors = true;
-
-        const chartAnimation = {
-            duration: 2000,
-            easing: 'easeInOutQuart',
-            delay: (context) => context.dataIndex * 100
-        };
+        Chart.defaults.devicePixelRatio = 1;
 
         // Trend Chart (Bar)
         const trendCtx = document.getElementById('trendChart').getContext('2d');
@@ -111,21 +113,21 @@ if (!isset($_SESSION['admin_id'])) {
                     { 
                         label: 'Customers', 
                         data: [180, 210, 240, 280, 310, 350], 
-                        backgroundColor: '#FF6600',
+                        backgroundColor: '#1D4ED8',
                         borderRadius: 8,
                         barThickness: 20
                     },
                     { 
                         label: 'Loans', 
                         data: [50, 52, 60, 65, 70, 85], 
-                        backgroundColor: '#FF8533',
+                        backgroundColor: '#0EA5E9',
                         borderRadius: 8,
                         barThickness: 20
                     },
                     { 
                         label: 'Savings', 
                         data: [140, 145, 160, 175, 190, 210], 
-                        backgroundColor: '#FFB380',
+                        backgroundColor: '#93C5FD',
                         borderRadius: 8,
                         barThickness: 20
                     }
@@ -134,7 +136,8 @@ if (!isset($_SESSION['admin_id'])) {
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                animation: chartAnimation,
+                animation: { duration: 0 },
+                resizeDelay: 150,
                 plugins: { 
                     legend: { 
                         position: 'bottom',
@@ -171,12 +174,9 @@ if (!isset($_SESSION['admin_id'])) {
             },
             options: {
                 responsive: true,
-                animation: {
-                    animateRotate: true,
-                    animateScale: true,
-                    duration: 2000,
-                    easing: 'easeInOutQuart'
-                },
+                maintainAspectRatio: false,
+                animation: { duration: 0 },
+                resizeDelay: 150,
                 plugins: { 
                     legend: { display: false },
                     tooltip: {

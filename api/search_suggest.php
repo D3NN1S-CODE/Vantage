@@ -13,12 +13,13 @@ if (strlen($q) < 2) {
 $results = [];
 
 if ($type == 'customers') {
-    $stmt = $pdo->prepare("SELECT first_name, last_name, customer_id, account_number FROM customers 
+    $stmt = $pdo->prepare("SELECT id, first_name, last_name, customer_id, account_number FROM customers 
                           WHERE first_name LIKE ? OR last_name LIKE ? OR customer_id LIKE ? OR account_number LIKE ? 
                           LIMIT 5");
     $stmt->execute(["%$q%", "%$q%", "%$q%", "%$q%"]);
     while ($row = $stmt->fetch()) {
         $results[] = [
+            'id' => (int)$row['id'],
             'title' => $row['first_name'] . ' ' . $row['last_name'],
             'subtitle' => 'ID: ' . $row['customer_id'] . ' | Acc: ' . $row['account_number'],
             'value' => $row['first_name'] . ' ' . $row['last_name']
@@ -38,7 +39,7 @@ if ($type == 'customers') {
         ];
     }
 } elseif ($type == 'savings') {
-    $stmt = $pdo->prepare("SELECT c.first_name, c.last_name, c.account_number FROM savings s 
+    $stmt = $pdo->prepare("SELECT s.id as savings_id, c.first_name, c.last_name, c.account_number FROM savings s 
                           JOIN customers c ON s.customer_id = c.id
                           WHERE c.first_name LIKE ? OR c.last_name LIKE ? OR c.account_number LIKE ? 
                           LIMIT 5");
@@ -47,7 +48,8 @@ if ($type == 'customers') {
         $results[] = [
             'title' => $row['first_name'] . ' ' . $row['last_name'],
             'subtitle' => 'Acc: ' . $row['account_number'],
-            'value' => $row['first_name'] . ' ' . $row['last_name']
+            'value' => $row['first_name'] . ' ' . $row['last_name'],
+            'url' => 'savings_update.php?id=' . $row['savings_id']
         ];
     }
 }

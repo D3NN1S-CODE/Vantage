@@ -33,7 +33,7 @@ $loans = $stmt->fetchAll();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All Loans - Zircon Ledger</title>
+    <title>All Loans - Vantage</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
@@ -44,11 +44,6 @@ $loans = $stmt->fetchAll();
         .status-badge { padding: 0.4rem 0.8rem; border-radius: 5px; font-size: 0.75rem; font-weight: 700; display: inline-block; }
         .status-open { background: #E8F5E9; color: #2E7D32; }
         .status-closed { background: #ECEFF1; color: #455A64; }
-        .search-container { display: flex; gap: 1rem; margin-bottom: 2rem; }
-        .search-box { flex: 1; position: relative; }
-        .search-box input { width: 100%; padding: 0.8rem 3rem; border: 1.5px solid var(--primary-orange); border-radius: 25px; outline: none; }
-        .search-icon { position: absolute; left: 1.25rem; top: 50%; transform: translateY(-50%); color: var(--text-grey); }
-        .filter-select { padding: 0.8rem 1.5rem; border: 1.5px solid var(--primary-orange); border-radius: 25px; outline: none; background: white; cursor: pointer; min-width: 180px; }
     </style>
 </head>
 <body class="app-container">
@@ -64,8 +59,8 @@ $loans = $stmt->fetchAll();
                     <div class="search-box">
                         <div class="search-icon">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="11" cy="11" r="7" stroke="#FF6600" stroke-width="2"/>
-                                <path d="M20 20L16 16" stroke="#FF6600" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="11" cy="11" r="7" stroke="var(--primary-blue)" stroke-width="2"/>
+                                <path d="M20 20L16 16" stroke="var(--primary-blue)" stroke-width="2" stroke-linecap="round"/>
                             </svg>
                         </div>
                         <input type="text" name="search" placeholder="Search by customer name or loan ID..." value="<?php echo htmlspecialchars($search); ?>" autocomplete="off" class="search-input" data-type="loans">
@@ -73,7 +68,7 @@ $loans = $stmt->fetchAll();
                     </div>
                     <div class="filter-box">
                         <div class="filter-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF6600" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
                         </div>
                         <select name="filter" class="filter-select" onchange="this.form.submit()">
                             <option value="All Loans" <?php echo $filter == 'All Loans' ? 'selected' : ''; ?>>All Loans</option>

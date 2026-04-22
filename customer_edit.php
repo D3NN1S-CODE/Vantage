@@ -82,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         <textarea name="address" class="form-control" style="height: 100px;"><?php echo $c['residential_address']; ?></textarea>
                     </div>
                 </div>
-                <div style="margin-top: 2rem; text-align: right;">
+                <div style="margin-top: 2rem; text-align: center;">
                     <button type="submit" class="btn-primary" style="width: auto; padding: 0.8rem 3rem;">Save Changes</button>
                 </div>
             </form>

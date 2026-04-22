@@ -24,7 +24,7 @@ if (isset($_GET['mark_read'])) {
         <div class="notification-container" style="position: relative; cursor: pointer;" id="notif-trigger">
             <div id="bell-icon" onclick="toggleNotifications()" style="display: flex; align-items: center; transition: 0.2s;">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 22C13.1 22 14 21.1 14 20H10C10 21.1 10.9 22 12 22ZM18 16V11C18 7.93 16.37 5.36 13.5 4.68V4C13.5 3.17 12.83 2.5 12 2.5C11.17 2.5 10.5 3.17 10.5 4V4.68C7.64 5.36 6 7.92 6 11V16L4 18V19H20V18L18 16Z" fill="#FF6600"/>
+                    <path d="M12 22C13.1 22 14 21.1 14 20H10C10 21.1 10.9 22 12 22ZM18 16V11C18 7.93 16.37 5.36 13.5 4.68V4C13.5 3.17 12.83 2.5 12 2.5C11.17 2.5 10.5 3.17 10.5 4V4.68C7.64 5.36 6 7.92 6 11V16L4 18V19H20V18L18 16Z" fill="var(--primary-blue)"/>
                 </svg>
                 <?php if ($unread_count > 0): ?>
                     <span id="notif-badge" style="position: absolute; top: -5px; right: -5px; background-color: var(--danger-red); color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 0.7rem; display: flex; justify-content: center; align-items: center; border: 2.5px solid white; font-weight: 800;">
@@ -37,7 +37,7 @@ if (isset($_GET['mark_read'])) {
                 <div class="notif-header" style="padding: 1.5rem; border-bottom: 1px solid #f0f0f0; font-weight: 800; font-size: 1rem; display: flex; justify-content: space-between; align-items: center;">
                     Notifications
                     <?php if ($unread_count > 0): ?>
-                        <span style="font-size: 0.75rem; color: var(--primary-orange); font-weight: 600; cursor: pointer;" onclick="markAllAsRead()">Mark all as read</span>
+                        <span style="font-size: 0.75rem; color: var(--primary-blue); font-weight: 600; cursor: pointer;" onclick="markAllAsRead()">Mark all as read</span>
                     <?php endif; ?>
                 </div>
                 <div class="notif-list" id="notif-list" style="max-height: 400px; overflow-y: auto;">
@@ -66,7 +66,7 @@ if (isset($_GET['mark_read'])) {
                 Hello, <span style="color: var(--primary-black); font-weight: 800;"><?php echo htmlspecialchars($_SESSION['admin_name']); ?></span>
             </div>
             <div style="width: 40px; height: 40px; border-radius: 50%; background: #fff; overflow: hidden; border: 2.5px solid white; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-                <img src="https://ui-avatars.com/api/?name=<?php echo urlencode($_SESSION['admin_name']); ?>&background=FF6600&color=fff&bold=true" alt="Profile" style="width: 100%; height: 100%; object-fit: cover;">
+                <img src="https://ui-avatars.com/api/?name=<?php echo urlencode($_SESSION['admin_name']); ?>&background=1D4ED8&color=fff&bold=true" alt="Profile" style="width: 100%; height: 100%; object-fit: cover;">
             </div>
         </div>
     </div>
@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     .then(data => {
                         if (data.length > 0) {
                             suggestionBox.innerHTML = data.map(item => `
-                                <div class="suggestion-item" onclick="selectSuggestion(this, '${item.value.replace(/'/g, "\\'")}')">
+                                <div class="suggestion-item" data-id="${encodeURIComponent(String(item.id ?? ''))}" data-value="${encodeURIComponent(item.value)}" data-url="${encodeURIComponent(item.url || '')}" onclick="selectSuggestion(this)">
                                     <span class="suggestion-title">${item.title}</span>
                                     <span class="suggestion-subtitle">${item.subtitle}</span>
                                 </div>
@@ -150,9 +150,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-function selectSuggestion(el, value) {
+function selectSuggestion(el) {
+    const url = decodeURIComponent(el.dataset.url || '');
+    if (url) {
+        window.location.href = url;
+        return;
+    }
+
+    const value = decodeURIComponent(el.dataset.value || '');
     const input = el.closest('.search-box').querySelector('.search-input');
     input.value = value;
+
+    const pickTarget = input.dataset.pickTarget;
+    if (pickTarget) {
+        const targetEl = document.querySelector(pickTarget);
+        if (targetEl) {
+            targetEl.value = decodeURIComponent(el.dataset.id || '');
+        }
+        const suggestionBox = input.nextElementSibling;
+        if (suggestionBox) suggestionBox.style.display = 'none';
+        return;
+    }
+
     input.form.submit();
 }
 </script>

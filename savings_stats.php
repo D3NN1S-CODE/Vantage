@@ -13,13 +13,14 @@ if (!isset($_SESSION['admin_id'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Savings Statistics - Zircon Ledger</title>
+    <title>Savings Statistics - Vantage</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         .stats-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; }
-        .btn-update { background: var(--primary-orange); color: white; padding: 0.8rem 1.5rem; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 0.9rem; box-shadow: 0 4px 15px rgba(255, 102, 0, 0.2); transition: 0.3s; }
+        .btn-update { background: var(--primary-gradient); color: white; padding: 0.8rem 1.5rem; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 0.9rem; box-shadow: 0 10px 30px rgba(29, 78, 216, 0.18); transition: 0.3s; }
+        .btn-update:hover { background: var(--primary-gradient-hover); transform: translateY(-2px); box-shadow: 0 14px 40px rgba(29, 78, 216, 0.22); }
         .chart-card { background: white; padding: 2.5rem; border-radius: 20px; box-shadow: var(--card-shadow); }
     </style>
 </head>
@@ -80,13 +81,13 @@ if (!isset($_SESSION['admin_id'])) {
                 datasets: [{
                     label: 'Deposits',
                     data: [120, 145, 168, 195, 220, 245],
-                    backgroundColor: '#FF6600',
+                    backgroundColor: '#1D4ED8',
                     borderRadius: 8,
                     barThickness: 25
                 }, {
                     label: 'Withdrawals',
                     data: [45, 60, 61, 80, 95, 110],
-                    backgroundColor: '#FFB380',
+                    backgroundColor: '#93C5FD',
                     borderRadius: 8,
                     barThickness: 25
                 }]

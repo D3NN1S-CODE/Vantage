@@ -13,14 +13,14 @@ if (!isset($_SESSION['admin_id'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Customer Statistics - Zircon Ledger</title>
+    <title>Customer Statistics - Vantage</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         .stats-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; }
-        .btn-create { background: var(--primary-orange); color: white; padding: 0.8rem 1.5rem; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; box-shadow: 0 4px 15px rgba(255, 102, 0, 0.2); transition: 0.3s; }
-        .btn-create:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 102, 0, 0.3); }
+        .btn-create { background: var(--primary-gradient); color: white; padding: 0.8rem 1.5rem; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; box-shadow: 0 10px 30px rgba(29, 78, 216, 0.18); transition: 0.3s; }
+        .btn-create:hover { background: var(--primary-gradient-hover); transform: translateY(-2px); box-shadow: 0 14px 40px rgba(29, 78, 216, 0.22); }
         .chart-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; }
         .chart-card { background: white; padding: 2.5rem; border-radius: 20px; box-shadow: var(--card-shadow); }
         .chart-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; }
@@ -112,7 +112,7 @@ if (!isset($_SESSION['admin_id'])) {
                 }, {
                     label: 'Current Quarter',
                     data: [120, 55, 48, 32, 28],
-                    backgroundColor: '#FF6600',
+                    backgroundColor: '#1D4ED8',
                     borderRadius: 8,
                     barThickness: 30
                 }]
@@ -143,7 +143,7 @@ if (!isset($_SESSION['admin_id'])) {
                     y: {
                         beginAtZero: true,
                         grid: { borderDash: [5, 5], color: '#f0f0f0' },
-                        ticks: { font: { family: 'Inter' }, callback: function(value) { return '₦' + value + 'M'; } }
+                        ticks: { font: { family: 'Inter' }, callback: function(value) { return value + 'M'; } }
                     },
                     x: {
                         grid: { display: false },

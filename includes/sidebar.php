@@ -1,6 +1,6 @@
 <aside class="sidebar">
     <div class="sidebar-logo">
-        <img src="assets/images/logo.svg" alt="Zircon Finance Limited" style="width: 150px; margin-bottom: 2rem;">
+        <div class="sidebar-brand">Vantage</div>
     </div>
     <nav class="sidebar-nav">
         <ul style="list-style: none; padding: 0; margin: 0;">
@@ -47,11 +47,21 @@
         </ul>
     </nav>
     <div class="sidebar-footer" style="margin-top: auto; padding-top: 2rem;">
-        <a href="logout.php" class="nav-link" style="color: var(--text-grey);">Log Out</a>
+        <a href="logout.php" class="nav-link">Log Out</a>
     </div>
 </aside>
 
 <style>
+.sidebar-brand {
+    font-weight: 900;
+    font-size: 1.6rem;
+    letter-spacing: -0.5px;
+    margin-bottom: 2rem;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
 .nav-item { margin-bottom: 0.5rem; }
 .nav-link {
     display: block;
@@ -64,7 +74,7 @@
     transition: all 0.3s ease;
 }
 .nav-item.active .nav-link, .nav-link:hover {
-    background-color: var(--primary-orange);
+    background: var(--primary-gradient);
     color: white;
 }
 .dropdown-menu {
@@ -83,8 +93,8 @@
     transition: all 0.3s ease;
 }
 .dropdown-link:hover {
-    background-color: rgba(255, 102, 0, 0.1);
-    color: var(--primary-orange);
+    background-color: rgba(29, 78, 216, 0.10);
+    color: var(--primary-blue);
 }
 .arrow { font-size: 0.6rem; float: right; margin-top: 0.3rem; }
 </style>
