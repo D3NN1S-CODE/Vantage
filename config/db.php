@@ -8,12 +8,22 @@ function env_value($key, $default = null) {
     return $value;
 }
 
+function fail_with_database_message($message) {
+    $isProduction = strtolower((string) env_value('APP_ENV', 'local')) === 'production';
+
+    if ($isProduction) {
+        die('Database configuration error: ' . htmlspecialchars($message, ENT_QUOTES, 'UTF-8'));
+    }
+
+    die('Connection failed: ' . $message);
+}
+
 function database_config() {
     $databaseUrl = env_value('DATABASE_URL');
     if ($databaseUrl) {
         $parts = parse_url($databaseUrl);
 
-        if ($parts && isset($parts['host'])) {
+        if ($parts && isset($parts['host']) && in_array($parts['scheme'] ?? '', ['mysql', 'mysql2'], true)) {
             return [
                 'host' => $parts['host'],
                 'port' => isset($parts['port']) ? (string) $parts['port'] : '3306',
@@ -182,6 +192,26 @@ try {
         }
     }
 } catch (PDOException $e) {
-    die("Connection failed: " . $e->getMessage());
+    $config = isset($config) ? $config : database_config();
+    $missingParts = [];
+
+    if ($config['host'] === 'localhost') {
+        $missingParts[] = 'DB_HOST';
+    }
+    if ($config['dbname'] === 'vantage_ledger') {
+        $missingParts[] = 'DB_NAME';
+    }
+    if ($config['username'] === 'root') {
+        $missingParts[] = 'DB_USER';
+    }
+
+    if (!empty($missingParts)) {
+        fail_with_database_message(
+            'Set the Render database environment variables before deploying. Missing or default values detected for: ' . implode(', ', $missingParts) . '. '
+            . 'Use an external MySQL database and provide DB_HOST, DB_PORT, DB_NAME, DB_USER, and DB_PASS.'
+        );
+    }
+
+    fail_with_database_message('Unable to connect to the configured database. Check the host, port, username, password, and database name.');
 }
 ?>
