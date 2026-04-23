@@ -1,14 +1,61 @@
 <?php
-$host = 'localhost';
-$dbname = 'vantage_ledger';
-$username = 'root';
-$password = '';
+function env_value($key, $default = null) {
+    $value = getenv($key);
+    if ($value === false || $value === '') {
+        return $default;
+    }
+
+    return $value;
+}
+
+function database_config() {
+    $databaseUrl = env_value('DATABASE_URL');
+    if ($databaseUrl) {
+        $parts = parse_url($databaseUrl);
+
+        if ($parts && isset($parts['host'])) {
+            return [
+                'host' => $parts['host'],
+                'port' => isset($parts['port']) ? (string) $parts['port'] : '3306',
+                'dbname' => isset($parts['path']) ? ltrim($parts['path'], '/') : 'vantage_ledger',
+                'username' => $parts['user'] ?? 'root',
+                'password' => $parts['pass'] ?? '',
+            ];
+        }
+    }
+
+    return [
+        'host' => env_value('DB_HOST', 'localhost'),
+        'port' => env_value('DB_PORT', '3306'),
+        'dbname' => env_value('DB_NAME', 'vantage_ledger'),
+        'username' => env_value('DB_USER', 'root'),
+        'password' => env_value('DB_PASS', ''),
+    ];
+}
+
+$config = database_config();
+$dsn = sprintf(
+    'mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4',
+    $config['host'],
+    $config['port'],
+    $config['dbname']
+);
 
 try {
-    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $username, $password);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo = new PDO($dsn, $config['username'], $config['password'], [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES => false,
+    ]);
 
     try {
+        $shouldSeedDemoData = strtolower((string) env_value('SEED_DEMO_DATA', env_value('APP_ENV', 'local') === 'production' ? '0' : '1'));
+        $shouldSeedDemoData = in_array($shouldSeedDemoData, ['1', 'true', 'yes', 'on'], true);
+
+        if (!$shouldSeedDemoData) {
+            return;
+        }
+
         $hasCustomersTable = $pdo->query("SHOW TABLES LIKE 'customers'")->fetchColumn();
         if ($hasCustomersTable) {
             $hasAdminsTable = $pdo->query("SHOW TABLES LIKE 'admins'")->fetchColumn();

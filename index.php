@@ -1,10 +1,5 @@
 <?php
 session_start();
-require_once 'config/db.php';
-
-// If already logged in, the "Go to Dashboard" button will naturally lead to dashboard.php
-// But we can also check here if we want to redirect immediately, 
-// though the user asked for a landing page *before* sign in.
 ?>
 <!DOCTYPE html>
 <html lang="en">
